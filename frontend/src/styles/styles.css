@@ -1,0 +1,46 @@
+/* src/styles/styles.css */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f4f4;
+}
+
+.login-container,
+.dashboard {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+}
+
+input,
+button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+}
+
+.alumni-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.alumni-card {
+  background: #eaeaea;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.alumni-profile {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fffbe6;
+  border: 1px solid #ccc;
+}
