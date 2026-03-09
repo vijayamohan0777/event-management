@@ -3,49 +3,49 @@ const nodemailer = require('nodemailer');
 
 // Create transporter - uses Gmail SMTP when credentials are provided
 function createTransporter() {
-    if (process.env.EMAIL_USER && process.env.EMAIL_PASS &&
-        process.env.EMAIL_USER !== 'your_gmail@gmail.com') {
-        return nodemailer.createTransporter({
-            service: 'gmail',
-            auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASS
-            }
-        });
-    }
-    // If no credentials, return null (will log instead of send)
-    return null;
+  if (process.env.EMAIL_USER && process.env.EMAIL_PASS &&
+    process.env.EMAIL_USER !== 'your_gmail@gmail.com') {
+    return nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS
+      }
+    });
+  }
+  // If no credentials, return null (will log instead of send)
+  return null;
 }
 
 function formatDate(date, time) {
-    const dt = new Date(`${date}T${time}:00`);
-    return dt.toLocaleString('en-IN', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-    });
+  const dt = new Date(`${date}T${time}:00`);
+  return dt.toLocaleString('en-IN', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
 }
 
 async function sendEmail(to, subject, htmlContent) {
-    const transporter = createTransporter();
+  const transporter = createTransporter();
 
-    if (!transporter) {
-        console.log('📧 [EMAIL MOCK] To:', to);
-        console.log('📧 [EMAIL MOCK] Subject:', subject);
-        console.log('📧 [EMAIL MOCK] (Add EMAIL_USER and EMAIL_PASS to .env to send real emails)');
-        return;
-    }
+  if (!transporter) {
+    console.log('📧 [EMAIL MOCK] To:', to);
+    console.log('📧 [EMAIL MOCK] Subject:', subject);
+    console.log('📧 [EMAIL MOCK] (Add EMAIL_USER and EMAIL_PASS to .env to send real emails)');
+    return;
+  }
 
-    await transporter.sendMail({
-        from: `"College Events Portal" <${process.env.EMAIL_USER}>`,
-        to,
-        subject,
-        html: htmlContent
-    });
-    console.log(`📧 Email sent to: ${to} — Subject: ${subject}`);
+  await transporter.sendMail({
+    from: `"College Events Portal" <${process.env.EMAIL_USER}>`,
+    to,
+    subject,
+    html: htmlContent
+  });
+  console.log(`📧 Email sent to: ${to} — Subject: ${subject}`);
 }
 
 // ─────────────────────────────────────────────
@@ -53,8 +53,8 @@ async function sendEmail(to, subject, htmlContent) {
 // ─────────────────────────────────────────────
 
 async function sendRegistrationConfirmation(email, name, event) {
-    const subject = `✅ Registration Confirmed: ${event.title}`;
-    const html = `
+  const subject = `✅ Registration Confirmed: ${event.title}`;
+  const html = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;background:#f9f9f9;border-radius:12px;overflow:hidden;">
       <div style="background:linear-gradient(135deg,#667eea,#764ba2);padding:30px;text-align:center;">
         <h1 style="color:#fff;margin:0;font-size:24px;">🎉 Registration Confirmed!</h1>
@@ -78,12 +78,12 @@ async function sendRegistrationConfirmation(email, name, event) {
       </div>
     </div>
   `;
-    await sendEmail(email, subject, html);
+  await sendEmail(email, subject, html);
 }
 
 async function sendOneDayAlert(email, name, event) {
-    const subject = `⏰ Event Tomorrow: ${event.title}`;
-    const html = `
+  const subject = `⏰ Event Tomorrow: ${event.title}`;
+  const html = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;background:#f9f9f9;border-radius:12px;overflow:hidden;">
       <div style="background:linear-gradient(135deg,#f7971e,#ffd200);padding:30px;text-align:center;">
         <h1 style="color:#333;margin:0;font-size:24px;">⏰ Event Tomorrow!</h1>
@@ -104,12 +104,12 @@ async function sendOneDayAlert(email, name, event) {
       </div>
     </div>
   `;
-    await sendEmail(email, subject, html);
+  await sendEmail(email, subject, html);
 }
 
 async function sendThreeHourAlert(email, name, event) {
-    const subject = `🚀 Event in 3 Hours: ${event.title}`;
-    const html = `
+  const subject = `🚀 Event in 3 Hours: ${event.title}`;
+  const html = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;background:#f9f9f9;border-radius:12px;overflow:hidden;">
       <div style="background:linear-gradient(135deg,#11998e,#38ef7d);padding:30px;text-align:center;">
         <h1 style="color:#fff;margin:0;font-size:24px;">🚀 Starting in 3 Hours!</h1>
@@ -130,12 +130,12 @@ async function sendThreeHourAlert(email, name, event) {
       </div>
     </div>
   `;
-    await sendEmail(email, subject, html);
+  await sendEmail(email, subject, html);
 }
 
 async function sendRatingRequest(email, name, event) {
-    const subject = `⭐ Rate "${event.title}" - Share Your Feedback`;
-    const html = `
+  const subject = `⭐ Rate "${event.title}" - Share Your Feedback`;
+  const html = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;background:#f9f9f9;border-radius:12px;overflow:hidden;">
       <div style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);padding:30px;text-align:center;">
         <h1 style="color:#333;margin:0;font-size:24px;">⭐ Share Your Experience!</h1>
@@ -155,12 +155,12 @@ async function sendRatingRequest(email, name, event) {
       </div>
     </div>
   `;
-    await sendEmail(email, subject, html);
+  await sendEmail(email, subject, html);
 }
 
 module.exports = {
-    sendRegistrationConfirmation,
-    sendOneDayAlert,
-    sendThreeHourAlert,
-    sendRatingRequest
+  sendRegistrationConfirmation,
+  sendOneDayAlert,
+  sendThreeHourAlert,
+  sendRatingRequest
 };

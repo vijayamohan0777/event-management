@@ -29,10 +29,9 @@ export default function LoginPage() {
         if (role === 'admin') navigate('/admin');
         else navigate('/events');
       } else {
-        const data = await registerUser(name, email, password, mobile, role);
+        const data = await registerUser(name, email, password, mobile);
         loginUser(data.user, data.token);
-        if (role === 'admin') navigate('/admin');
-        else navigate('/events');
+        navigate('/events');
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Authentication failed. Please check credentials.');
@@ -56,14 +55,20 @@ export default function LoginPage() {
       <div className="login-box glass-pane">
         <div className="login-header">
           <h1>🎓 Welcome to College Events</h1>
-          <p>{isLogin ? 'Login to continue' : 'Create an account'}</p>
+          <p>{isLogin ? 'Login to continue' : 'Create a student account'}</p>
         </div>
 
         {error && <div className="error-alert">{error}</div>}
 
         <div className="role-tabs">
-          <button className={role === 'student' ? 'active' : ''} onClick={() => { setRole('student'); setError(''); }}>Student</button>
-          <button className={role === 'admin' ? 'active' : ''} onClick={() => { setRole('admin'); setError(''); }}>Admin</button>
+          {isLogin ? (
+            <>
+              <button className={role === 'student' ? 'active' : ''} onClick={() => { setRole('student'); setError(''); }}>Student</button>
+              <button className={role === 'admin' ? 'active' : ''} onClick={() => { setRole('admin'); setError(''); }}>Admin</button>
+            </>
+          ) : (
+            <div className="register-notice">Student Registration Only</div>
+          )}
         </div>
 
         <form onSubmit={handleSubmit} className="login-form">
@@ -98,7 +103,7 @@ export default function LoginPage() {
 
         <div className="login-footer">
           {isLogin ? (
-            <p>New here? <span className="text-link" onClick={() => { setIsLogin(false); setError(''); }}>Register here</span></p>
+            <p>New student? <span className="text-link" onClick={() => { setIsLogin(false); setRole('student'); setError(''); }}>Register here</span></p>
           ) : (
             <p>Already registered? <span className="text-link" onClick={() => setIsLogin(true)}>Login here</span></p>
           )}

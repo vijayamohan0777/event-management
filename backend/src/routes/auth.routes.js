@@ -68,13 +68,12 @@ router.post('/register', async (req, res) => {
 
         const hashed = await bcrypt.hash(password, 10);
         const { v4: uuidv4 } = require('uuid');
-        const { role } = req.body;
         const newUser = {
             id: uuidv4(),
             name,
             email,
             password: hashed,
-            role: role === 'admin' ? 'admin' : 'student',
+            role: 'student',
             mobile,
             createdAt: new Date().toISOString()
         };
